@@ -1,14 +1,14 @@
 name: bg-fail-tests
+
 on:
   push:
-    branches: [ "**" ]
 
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - name: Background failure does NOT fail job
-        shell: bash -e -o pipefail
+        shell: bash --noprofile --norc -e -o pipefail {0}
         run: |
           echo "Starting failing command in background..."
           (
@@ -22,7 +22,7 @@ jobs:
           echo "Job completes successfully"
 
       - name: Background failure WITH wait fails job
-        shell: bash -e -o pipefail
+        shell: bash --noprofile --norc -e -o pipefail {0}
         run: |
           echo "Starting failing command in background..."
           (
