@@ -1,0 +1,38 @@
+name: bg-fail-tests
+on:
+  push:
+    branches: [ "**" ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Background failure does NOT fail job
+        shell: bash -e -o pipefail
+        run: |
+          echo "Starting failing command in background..."
+          (
+            sleep 1
+            echo "About to fail"
+            exit 1
+          ) &
+
+          echo "Main script continues"
+          sleep 2
+          echo "Job completes successfully"
+
+      - name: Background failure WITH wait fails job
+        shell: bash -e -o pipefail
+        run: |
+          echo "Starting failing command in background..."
+          (
+            sleep 1
+            echo "About to fail"
+            exit 1
+          ) &
+          pid=$!
+
+          echo "Waiting for background job..."
+          wait "$pid"
+
+          echo "You should never see this"
