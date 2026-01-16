@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Background failure does NOT fail job
-        shell: bash --noprofile --norc -e -o pipefail {0}
+        shell: bash
         run: |
           echo "Starting failing command in background..."
           (
@@ -22,7 +22,7 @@ jobs:
           echo "Job completes successfully"
 
       - name: Background failure WITH wait fails job
-        shell: bash --noprofile --norc -e -o pipefail {0}
+        shell: bash
         run: |
           echo "Starting failing command in background..."
           (
